@@ -1,0 +1,17 @@
+{
+  "name": "xueqiu-collector",
+  "version": "2.0.0",
+  "description": "雪球大V采集器 - Playwright版",
+  "type": "module",
+  "main": "xueqiu-collect.js",
+  "scripts": {
+    "start": "node xueqiu-collect.js",
+    "chrome": "./start-chrome-debug.sh",
+    "analyze": "node xueqiu-ai-analyzer.js",
+    "hot-topics": "node xueqiu-hot-topics.js",
+    "experts-3d": "node xueqiu-experts-3d.js"
+  },
+  "dependencies": {
+    "playwright": "^1.58.2"
+  }
+}
