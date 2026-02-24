@@ -14,3 +14,4 @@ __pycache__
 debug-*.html
 debug-*.png
 *.log
+tmp
