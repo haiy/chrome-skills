@@ -124,7 +124,7 @@ function buildArgs(kind, options = {}) {
     if (timeRange) args.push(`--time-range=${timeRange}`);
     if (dateFrom) args.push(`--date-from=${dateFrom}`);
     if (dateTo) args.push(`--date-to=${dateTo}`);
-    if (options.headless === true) args.push('--headless');
+    if (options.headless !== false) args.push('--headless');
     return args;
   }
 
@@ -154,7 +154,7 @@ function buildArgs(kind, options = {}) {
     if (maxLinks !== null) args.push(`--max-links=${maxLinks}`);
     if (searchMode === 'http' || searchMode === 'browser') args.push(`--search-mode=${searchMode}`);
     if (verifyMode === 'skip' || verifyMode === 'wait') args.push(`--verify-mode=${verifyMode}`);
-    if (options.headless === true) args.push('--headless');
+    if (options.headless !== false) args.push('--headless');
     if (options.dedupe === false || options.noDedupe === true) args.push('--no-dedupe');
     return args;
   }
@@ -167,7 +167,7 @@ function buildArgs(kind, options = {}) {
     if (query) args.push(`--query=${query}`);
     if (pages !== null) args.push(`--pages=${pages}`);
     if (waitMs !== null) args.push(`--wait-ms=${waitMs}`);
-    if (options.headless === true) args.push('--headless');
+    if (options.headless !== false) args.push('--headless');
     return args;
   }
 
@@ -195,7 +195,7 @@ function buildArgs(kind, options = {}) {
     if (sort === 'time-desc' || sort === 'time-asc') args.push(`--sort=${sort}`);
     if (dateFrom) args.push(`--date-from=${dateFrom}`);
     if (dateTo) args.push(`--date-to=${dateTo}`);
-    if (options.headless === true) args.push('--headless');
+    if (options.headless !== false) args.push('--headless');
     return args;
   }
 

@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
+import { withChromiumLaunchOptions } from './playwright-launch.js';
 
 const DEFAULT_PAGES = 30;
 const DEFAULT_WAIT_MS = 1500;
@@ -483,10 +484,10 @@ async function main() {
   }
   if (args.maxLinks > 0) console.log(`🔢 max-links: ${args.maxLinks}`);
 
-  const browser = await chromium.launch({
+  const browser = await chromium.launch(withChromiumLaunchOptions({
     headless: args.headless,
     args: ['--disable-blink-features=AutomationControlled']
-  });
+  }));
   const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, locale: 'zh-CN' });
   const searchPage = args.searchMode === 'browser' ? await context.newPage() : null;
   const articlePage = await context.newPage();

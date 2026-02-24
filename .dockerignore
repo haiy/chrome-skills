@@ -6,6 +6,10 @@ output
 .claude
 .openclaw
 .bin
+.venv*
+*.sqlite
+*.db
+*.iso
 __pycache__
 debug-*.html
 debug-*.png

@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
+import { withChromiumLaunchOptions } from './playwright-launch.js';
 
 const DEFAULT_PAGES = 1;
 const DEFAULT_OUTPUT_DIR = './output';
@@ -246,10 +247,10 @@ async function main() {
   console.log(`📄 pages: ${args.pages}`);
   console.log(`🖥️ headless: ${args.headless}`);
 
-  const browser = await chromium.launch({
+  const browser = await chromium.launch(withChromiumLaunchOptions({
     headless: args.headless,
     args: ['--disable-blink-features=AutomationControlled']
-  });
+  }));
   const context = await browser.newContext({
     viewport: { width: 1366, height: 900 },
     locale: 'zh-CN'

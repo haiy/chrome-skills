@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
+import { withChromiumLaunchOptions } from './playwright-launch.js';
 
 const DEFAULT_PAGES = 5;
 const DEFAULT_OUTPUT_DIR = './output';
@@ -343,10 +344,10 @@ async function main() {
 
   const cutoffTimeMs = args.recentDays > 0 ? Date.now() - args.recentDays * 24 * 60 * 60 * 1000 : 0;
 
-  const browser = await chromium.launch({
+  const browser = await chromium.launch(withChromiumLaunchOptions({
     headless: args.headless,
     args: ['--disable-blink-features=AutomationControlled']
-  });
+  }));
   const context = await browser.newContext({
     viewport: { width: 1366, height: 900 },
     locale: 'zh-CN'

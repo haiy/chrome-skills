@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
+import { withChromiumPersistentOptions } from './playwright-launch.js';
 
 const OUTPUT_DIR = './xueqiu-data';
 const USER_DATA_DIR = path.resolve('./chrome-debug-data');
@@ -941,11 +942,11 @@ async function main() {
   }
   console.log(`📋 本次执行: ${tabsToRun.join(', ')}`);
 
-  const browser = await chromium.launchPersistentContext(USER_DATA_DIR, {
+  const browser = await chromium.launchPersistentContext(USER_DATA_DIR, withChromiumPersistentOptions({
     headless: false,
     viewport: { width: 1400, height: 900 },
     args: ['--disable-blink-features=AutomationControlled']
-  });
+  }));
 
   const page = browser.pages()[0] || await browser.newPage();
   const allPosts = [];

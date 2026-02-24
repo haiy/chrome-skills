@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
+import { withChromiumLaunchOptions } from './playwright-launch.js';
 
 const OUTPUT_DIR = './xueqiu-data';
 const DEFAULT_PAGES = 1;
@@ -331,10 +332,10 @@ async function main() {
   console.log(`📄 pages: ${args.pages}`);
   if (tbs) console.log(`⏱️ time filter: ${tbs}`);
 
-  const browser = await chromium.launch({
+  const browser = await chromium.launch(withChromiumLaunchOptions({
     headless: args.headless,
     args: ['--disable-blink-features=AutomationControlled']
-  });
+  }));
   const context = await browser.newContext({
     viewport: { width: 1366, height: 900 },
     locale: args.language

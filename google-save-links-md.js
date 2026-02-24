@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
+import { withChromiumLaunchOptions } from './playwright-launch.js';
 
 const OUTPUT_DIR = './xueqiu-data';
 const DEFAULT_TIMEOUT_MS = 30000;
@@ -274,10 +275,10 @@ async function main() {
   console.log(`📊 Links: ${targets.length}`);
   console.log(`📁 Out: ${outDir}`);
 
-  const browser = await chromium.launch({
+  const browser = await chromium.launch(withChromiumLaunchOptions({
     headless: args.headless,
     args: ['--disable-blink-features=AutomationControlled']
-  });
+  }));
   const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   const page = await context.newPage();
 
