@@ -1,0 +1,16 @@
+node_modules/
+chrome-debug-data/
+xueqiu-data/
+output/
+.claude/settings.local.json
+.claude/
+.openclaw/
+.bin/
+__pycache__/
+*.pyc
+
+debug-*.html
+debug-*.png
+
+.DS_Store
+*.log

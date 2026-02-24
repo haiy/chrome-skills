@@ -1,0 +1,12 @@
+.git
+node_modules
+chrome-debug-data
+xueqiu-data
+output
+.claude
+.openclaw
+.bin
+__pycache__
+debug-*.html
+debug-*.png
+*.log

@@ -1,0 +1,12 @@
+{
+  "id": "xueqiu-crawl-ops",
+  "channels": [],
+  "skills": [
+    "./.openclaw/skills"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

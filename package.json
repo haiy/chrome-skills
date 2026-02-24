@@ -7,11 +7,24 @@
   "scripts": {
     "start": "node xueqiu-collect.js",
     "chrome": "./start-chrome-debug.sh",
+    "service": "node xueqiu-service.js",
+    "install-skills": "bash ./scripts/install-skills-all.sh",
     "analyze": "node xueqiu-ai-analyzer.js",
+    "google-search": "node google-topic-search.js",
+    "sogou-topic-md": "node sogou-topic-search-save-md.js",
+    "wechat-ax-search": "python ./scripts/wechat_ax_search.py",
+    "wechat-embedded-cdp": "node wechat-embedded-cdp-probe.js",
+    "wechat-local-search": "node wechat-local-search.js",
+    "wechat-sogou-search": "node sogou-wechat-account-search.js",
+    "wechat-sogou-articles": "node sogou-wechat-article-by-account.js",
+    "clash-proxy": "node clash-verge-proxy-tool.js",
     "hot-topics": "node xueqiu-hot-topics.js",
-    "experts-3d": "node xueqiu-experts-3d.js"
+    "experts-3d": "node xueqiu-experts-3d.js",
+    "youtube-transcribe": "node youtube-download-transcribe.js"
   },
   "dependencies": {
-    "playwright": "^1.58.2"
+    "openai": "^6.22.0",
+    "playwright": "^1.58.2",
+    "yt-dlp-wrap": "^2.3.12"
   }
 }
