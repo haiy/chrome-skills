@@ -123,6 +123,7 @@ docker compose up -d --build
 ```
 
 默认端口 `3000`，鉴权 header 使用 `x-api-token`（见 `docker-compose.yml` 的 `API_TOKEN`）。
+如果不设置 `API_TOKEN`，则不鉴权。
 
 ### API
 
@@ -132,6 +133,9 @@ docker compose up -d --build
 - `POST /run/hot-topics`
 - `POST /run/experts-3d`
 - `POST /run/google-search`
+- `POST /run/sogou-topic-md`
+- `POST /run/wechat-sogou-search`
+- `POST /run/wechat-sogou-articles`
 - `POST /run/crawler`
 
 示例：
@@ -151,6 +155,18 @@ curl -s -X POST http://127.0.0.1:3000/run/google-search \
   -H 'Content-Type: application/json' \
   -H 'x-api-token: replace-with-your-token' \
   -d '{"query":"AI 应用 投资","language":"zh-CN","site":"xueqiu.com","timeRange":"week","pages":2}'
+
+# 触发搜狗微信主题搜索并保存页面 Markdown
+curl -s -X POST http://127.0.0.1:3000/run/sogou-topic-md \
+  -H 'Content-Type: application/json' \
+  -H 'x-api-token: replace-with-your-token' \
+  -d '{"query":"PaperWeekly 2026","pages":3,"searchMode":"http","verifyMode":"skip","dateFrom":"2026-02-10","dateTo":"2026-02-24"}'
+
+# 按公众号筛选文章（最近 15 天）
+curl -s -X POST http://127.0.0.1:3000/run/wechat-sogou-articles \
+  -H 'Content-Type: application/json' \
+  -H 'x-api-token: replace-with-your-token' \
+  -d '{"account":"PaperWeekly","pages":10,"recentDays":15,"sort":"time-desc"}'
 ```
 
 Google 搜索参数说明：

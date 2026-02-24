@@ -10,6 +10,9 @@ const SCRIPT_MAP = {
   'hot-topics': 'xueqiu-hot-topics.js',
   'experts-3d': 'xueqiu-experts-3d.js',
   'google-search': 'google-topic-search.js',
+  'sogou-topic-md': 'sogou-topic-search-save-md.js',
+  'wechat-sogou-search': 'sogou-wechat-account-search.js',
+  'wechat-sogou-articles': 'sogou-wechat-article-by-account.js',
   crawler: 'xueqiu-crawler.js'
 };
 
@@ -125,6 +128,77 @@ function buildArgs(kind, options = {}) {
     return args;
   }
 
+  if (kind === 'sogou-topic-md') {
+    const query = String(options.query || options.q || '').trim();
+    const pages = positiveInt(options.pages, 1, 30);
+    const waitMs = positiveInt(options.waitMs ?? options['wait-ms'], 0, 120000);
+    const timeoutMs = positiveInt(options.timeoutMs ?? options['timeout-ms'], 10000, 300000);
+    const verifyTimeoutMs = positiveInt(
+      options.verifyTimeoutMs ?? options['verify-timeout-ms'],
+      10000,
+      3600000
+    );
+    const dateFrom = String(options.dateFrom || options['date-from'] || '').trim();
+    const dateTo = String(options.dateTo || options['date-to'] || '').trim();
+    const maxLinks = positiveInt(options.maxLinks ?? options['max-links'], 0, 5000);
+    const searchMode = String(options.searchMode || options['search-mode'] || '').trim().toLowerCase();
+    const verifyMode = String(options.verifyMode || options['verify-mode'] || '').trim().toLowerCase();
+
+    if (query) args.push(`--query=${query}`);
+    if (pages !== null) args.push(`--pages=${pages}`);
+    if (waitMs !== null) args.push(`--wait-ms=${waitMs}`);
+    if (timeoutMs !== null) args.push(`--timeout-ms=${timeoutMs}`);
+    if (verifyTimeoutMs !== null) args.push(`--verify-timeout-ms=${verifyTimeoutMs}`);
+    if (dateFrom) args.push(`--date-from=${dateFrom}`);
+    if (dateTo) args.push(`--date-to=${dateTo}`);
+    if (maxLinks !== null) args.push(`--max-links=${maxLinks}`);
+    if (searchMode === 'http' || searchMode === 'browser') args.push(`--search-mode=${searchMode}`);
+    if (verifyMode === 'skip' || verifyMode === 'wait') args.push(`--verify-mode=${verifyMode}`);
+    if (options.headless === true) args.push('--headless');
+    if (options.dedupe === false || options.noDedupe === true) args.push('--no-dedupe');
+    return args;
+  }
+
+  if (kind === 'wechat-sogou-search') {
+    const query = String(options.query || options.q || '').trim();
+    const pages = positiveInt(options.pages, 1, 10);
+    const waitMs = positiveInt(options.waitMs ?? options['wait-ms'], 0, 120000);
+
+    if (query) args.push(`--query=${query}`);
+    if (pages !== null) args.push(`--pages=${pages}`);
+    if (waitMs !== null) args.push(`--wait-ms=${waitMs}`);
+    if (options.headless === true) args.push('--headless');
+    return args;
+  }
+
+  if (kind === 'wechat-sogou-articles') {
+    const account = String(options.account || '').trim();
+    const keyword = String(options.keyword || '').trim();
+    const pages = positiveInt(options.pages, 1, 50);
+    const waitMs = positiveInt(options.waitMs ?? options['wait-ms'], 0, 120000);
+    const recentDays = positiveInt(
+      options.recentDays ?? options['recent-days'] ?? options.days,
+      0,
+      3650
+    );
+    const matchMode = String(options.matchMode || options['match-mode'] || '').trim().toLowerCase();
+    const sort = String(options.sort || '').trim().toLowerCase();
+    const dateFrom = String(options.dateFrom || options['date-from'] || '').trim();
+    const dateTo = String(options.dateTo || options['date-to'] || '').trim();
+
+    if (account) args.push(`--account=${account}`);
+    if (keyword) args.push(`--keyword=${keyword}`);
+    if (pages !== null) args.push(`--pages=${pages}`);
+    if (waitMs !== null) args.push(`--wait-ms=${waitMs}`);
+    if (recentDays !== null) args.push(`--recent-days=${recentDays}`);
+    if (matchMode === 'exact' || matchMode === 'contains') args.push(`--match-mode=${matchMode}`);
+    if (sort === 'time-desc' || sort === 'time-asc') args.push(`--sort=${sort}`);
+    if (dateFrom) args.push(`--date-from=${dateFrom}`);
+    if (dateTo) args.push(`--date-to=${dateTo}`);
+    if (options.headless === true) args.push('--headless');
+    return args;
+  }
+
   return args;
 }
 
@@ -166,9 +240,13 @@ function runJob(kind, options = {}) {
   if (!script) {
     return { error: 'unsupported_job_kind' };
   }
-  if (kind === 'google-search') {
+  if (kind === 'google-search' || kind === 'sogou-topic-md' || kind === 'wechat-sogou-search') {
     const query = String(options.query || options.q || '').trim();
     if (!query) return { error: 'missing_query' };
+  }
+  if (kind === 'wechat-sogou-articles') {
+    const account = String(options.account || '').trim();
+    if (!account) return { error: 'missing_account' };
   }
 
   const args = buildArgs(kind, options);
@@ -280,7 +358,7 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname === '/' && method === 'GET') {
     return sendJson(res, 200, {
-      service: 'xueqiu-crawler-service',
+      service: 'chrome-auto-service',
       endpoints: [
         'GET /health',
         'GET /jobs',
@@ -288,6 +366,9 @@ const server = http.createServer(async (req, res) => {
         'POST /run/hot-topics',
         'POST /run/experts-3d',
         'POST /run/google-search',
+        'POST /run/sogou-topic-md',
+        'POST /run/wechat-sogou-search',
+        'POST /run/wechat-sogou-articles',
         'POST /run/crawler'
       ],
       auth: API_TOKEN ? 'required (x-api-token)' : 'disabled'

@@ -3,10 +3,12 @@ services:
     build: .
     container_name: xueqiu-service
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       - PORT=3000
-      - API_TOKEN=replace-with-your-token
+      - API_TOKEN=${API_TOKEN:-}
     volumes:
       - ./xueqiu-data:/app/xueqiu-data
       - ./chrome-debug-data:/app/chrome-debug-data
+      - ./output:/app/output
+    restart: unless-stopped
